@@ -1,0 +1,102 @@
+[
+  {
+    "id": "kitchen-01",
+    "category": "kitchen",
+    "name": "STANLEY Quencher H2.0 FlowState Tumbler, 40 oz, Ash",
+    "summary": "The 40 oz insulated tumbler with a handle and straw lid.",
+    "specs": ["Capacity: 40 oz", "Color: Ash", "Lid: FlowState (straw)", "TODO: add verified specs (materials, dimensions, care)"],
+    "buyUrl": "#",
+    "linkStatus": "TODO-AFFILIATE",
+    "_internal": { "asin": "B0CJZW65R3", "snapshot": "2026-11-30", "priceAtSnapshot": "$22.50", "note": "#2 Home & Kitchen at snapshot. Re-verify before publishing any price." }
+  },
+  {
+    "id": "kitchen-02",
+    "category": "kitchen",
+    "name": "Ninja Air Fryer Pro, 5 Qt, 4-in-1, Grey (AF141)",
+    "summary": "A compact 4-in-1 air fryer from Ninja.",
+    "specs": ["Model: AF141", "Capacity: 5 Qt", "Functions: 4-in-1", "Color: Grey", "TODO: add verified specs (wattage, dimensions, functions list)"],
+    "buyUrl": "#",
+    "linkStatus": "TODO-AFFILIATE",
+    "_internal": { "asin": "B0CSZ7WBYW", "snapshot": "2026-11-30", "priceAtSnapshot": "$78.99", "note": "#31 Home & Kitchen at snapshot." }
+  },
+  {
+    "id": "kitchen-03",
+    "category": "kitchen",
+    "name": "KitchenAid Artisan 5-Qt Tilt-Head Stand Mixer (KSM150PS)",
+    "summary": "The classic tilt-head stand mixer: a higher-ticket kitchen anchor.",
+    "specs": ["Model: KSM150PS", "Bowl: 5 Qt", "Design: Tilt-head", "TODO: add verified specs (wattage, speeds, included attachments)"],
+    "buyUrl": "#",
+    "linkStatus": "TODO-AFFILIATE",
+    "_internal": { "asin": null, "snapshot": "2026-11-30", "priceAtSnapshot": "~$349 (Black Friday; list $499.99; varies by color)", "note": "Sale ended Nov 30. Re-verify." }
+  },
+  {
+    "id": "automotive-01",
+    "category": "automotive",
+    "name": "Rain-X 810363 Repellency Water Repellent Wiper Blades, 22\" (2-pack)",
+    "summary": "Wiper blades with a built-in water-repellent coating.",
+    "specs": ["Model: 810363", "Length: 22 in", "Pack: 2 blades", "TODO: confirm vehicle fit guidance and specs"],
+    "buyUrl": "#",
+    "linkStatus": "TODO-AFFILIATE",
+    "_internal": { "asin": "B0DXW2FP8Y", "snapshot": "2026-11-30", "priceAtSnapshot": "~$31", "note": "#4 Automotive at snapshot. Amazon Exclusive. Good water-beading demo video." }
+  },
+  {
+    "id": "automotive-02",
+    "category": "automotive",
+    "name": "NOCO Boost Plus GB40 Jump Starter, 1000A",
+    "summary": "A portable lithium jump starter for the glovebox.",
+    "specs": ["Model: GB40", "Peak current: 1000A", "TODO: add verified specs (engine size rating, USB output, weight)"],
+    "buyUrl": "#",
+    "linkStatus": "TODO-AFFILIATE",
+    "_internal": { "asin": null, "snapshot": "2026-11-30", "priceAtSnapshot": "~$50 (Black Friday; list $99.95)", "note": "Deal price likely to rise. Re-verify." }
+  },
+  {
+    "id": "automotive-03",
+    "category": "automotive",
+    "name": "Garmin Dash Cam Mini 3, 1080p",
+    "summary": "A small 1080p dash cam from Garmin.",
+    "specs": ["Video: 1080p", "Form factor: Mini", "TODO: add verified specs (field of view, storage, app features)"],
+    "buyUrl": "#",
+    "linkStatus": "TODO-AFFILIATE",
+    "_internal": { "asin": null, "snapshot": "2026-11-26", "priceAtSnapshot": "$99.99 (list $149.99)", "note": "Checked Nov 19-26." }
+  },
+  {
+    "id": "fashion-01",
+    "category": "fashion",
+    "name": "Adidas Adicolor Classics Velour Tracksuit (Women's)",
+    "summary": "The Adicolor velour tracksuit set.",
+    "specs": ["Brand: Adidas", "Line: Adicolor Classics", "Material: Velour", "TODO: add verified specs (sizes, colorways, fabric content)"],
+    "buyUrl": "#",
+    "linkStatus": "TODO-LTK",
+    "_internal": { "asin": null, "snapshot": "2026-11-30", "priceAtSnapshot": "~$135 resale NWT; retail ~$150", "note": "Burnt-orange set from Oct 7 reel. Do NOT reuse the creator's liketk.it link; create our own after LTK approval." }
+  },
+  {
+    "id": "fashion-02",
+    "category": "fashion",
+    "name": "Adidas Samba OG Sneakers",
+    "summary": "The Samba OG low-profile sneaker.",
+    "specs": ["Brand: Adidas", "Model: Samba OG", "TODO: add verified specs (sizes, colorways, materials)"],
+    "buyUrl": "#",
+    "linkStatus": "TODO-LTK",
+    "_internal": { "asin": null, "snapshot": "2026-11-30", "priceAtSnapshot": "$110 retail (adidas.com)", "note": "" }
+  },
+  {
+    "id": "luxury-01",
+    "category": "luxury",
+    "name": "Louis Vuitton Neverfull NM Tote MM (Pre-loved, via Rebag)",
+    "summary": "A pre-loved Neverfull MM from an authenticated reseller.",
+    "specs": ["Brand: Louis Vuitton", "Model: Neverfull NM, size MM", "Condition: Pre-loved", "Seller: Rebag (authenticated reseller) on Amazon Luxury Stores", "TODO: add listing condition grade and dimensions"],
+    "buyUrl": "#",
+    "linkStatus": "TODO-AFFILIATE",
+    "_internal": { "asin": null, "snapshot": "2026-11-28", "priceAtSnapshot": "$1,740", "note": "Only ever link authenticated resellers (Rebag, WGACA)." }
+  },
+  {
+    "id": "luxury-02",
+    "category": "luxury",
+    "name": "Gucci Original GG Canvas Sukey Hobo, White (Pre-loved)",
+    "summary": "A pre-loved Gucci Sukey hobo from Amazon Luxury Stores.",
+    "specs": ["Brand: Gucci", "Model: Sukey Hobo", "Material: Original GG canvas", "Color: White", "Condition: Pre-loved", "TODO: confirm authenticated reseller name and condition grade"],
+    "buyUrl": "#",
+    "linkStatus": "TODO-AFFILIATE",
+    "_internal": { "asin": null, "snapshot": "2026-11-30", "priceAtSnapshot": "$995", "note": "Same authenticated-reseller rule." }
+  }
+]

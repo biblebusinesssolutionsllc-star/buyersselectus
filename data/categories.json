@@ -1,0 +1,26 @@
+[
+  {
+    "slug": "kitchen",
+    "name": "Kitchen",
+    "description": "Proven kitchen and home picks, from everyday tumblers to the stand mixer worth the counter space.",
+    "affiliate": "amazon"
+  },
+  {
+    "slug": "automotive",
+    "name": "Automotive",
+    "description": "Car gear that earns its spot in the trunk: wipers, jump starters and dash cams.",
+    "affiliate": "amazon"
+  },
+  {
+    "slug": "fashion",
+    "name": "Fashion",
+    "description": "Wearable fashion picks, linked through LTK.",
+    "affiliate": "ltk"
+  },
+  {
+    "slug": "luxury",
+    "name": "Luxury pre-loved",
+    "description": "Authenticated pre-loved designer pieces from vetted resellers only.",
+    "affiliate": "amazon"
+  }
+]
