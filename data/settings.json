@@ -2,7 +2,7 @@
   "_help": "Fill these in when the accounts exist. Leave as empty strings until then. Never invent IDs.",
   "umamiWebsiteId": "",
   "umamiScriptUrl": "https://cloud.umami.is/script.js",
-  "kitFormEmbed": "",
+  "kitFormEmbed": "<script async data-uid=\"ace689678f\" src=\"https://buyersselectus.kit.com/ace689678f/index.js\"></script>",
   "_kitFormEmbed_help": "TODO-KIT: paste the full Kit (ConvertKit) inline form embed code here as one string, e.g. <script async data-uid=\"...\" src=\"https://....kit.com/.../index.js\"></script>. Until then the signup block shows 'opening soon'.",
   "couponMaxAgeDays": 14,
   "priceDropMaxAgeDays": 1

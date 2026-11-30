@@ -83,7 +83,7 @@ function dropHtml(d) {
 </div>`;
 }
 
-function layout({ title, description, canonical, body }) {
+function layout({ title, description, canonical, body, footerSignup = true }) {
   const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} — ${SITE.tagline}`;
   return `<!doctype html>
 <html lang="en">
@@ -122,7 +122,11 @@ ${body}
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    ${signupBlock("footer")}
+    ${
+      footerSignup
+        ? signupBlock("footer")
+        : `<p class="signup-pointer"><a href="#signup-deals">Get the weekly deals</a>: sign up in the box above.</p>`
+    }
     <p class="disclosure">${AMAZON_DISCLOSURE} Fashion picks use LTK affiliate links. <a href="/disclosure/">Read our full disclosure</a>.</p>
     <p class="fine">&copy; ${new Date().getFullYear()} ${SITE.name}. Prices and availability change often; check the retailer for current details.</p>
   </div>
@@ -303,6 +307,7 @@ ${sections}
 <p class="deals-empty"${sections.trim() ? " hidden" : ""}>No verified deals right now. We'd rather show nothing than a code that doesn't work. Check back soon, or get them by email below.</p>
 </div>
 ${signupBlock("deals")}`,
+      footerSignup: false,
     })
   );
 }
