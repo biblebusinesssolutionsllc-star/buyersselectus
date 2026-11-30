@@ -18,16 +18,70 @@ const LTK_DISCLOSURE = "This page contains LTK affiliate links. We may earn a co
 
 const categories = JSON.parse(fs.readFileSync(path.join(ROOT, "data/categories.json"), "utf8"));
 const products = JSON.parse(fs.readFileSync(path.join(ROOT, "data/products.json"), "utf8"));
+const settings = JSON.parse(fs.readFileSync(path.join(ROOT, "data/settings.json"), "utf8"));
 const catBySlug = Object.fromEntries(categories.map((c) => [c.slug, c]));
+const DAY = 86400000;
+const NOW = Date.now();
 
 // ---- sanity checks so a bad data edit fails the build instead of shipping ----
+const isDate = (s) => typeof s === "string" && /^\d{4}-\d{2}-\d{2}/.test(s) && !isNaN(Date.parse(s));
 for (const p of products) {
   if (!catBySlug[p.category]) throw new Error(`Product ${p.id} has unknown category "${p.category}"`);
   if (!/^[a-z0-9-]+$/.test(p.id)) throw new Error(`Bad product id "${p.id}"`);
+  if (p.coupon) {
+    const c = p.coupon;
+    if (!c.code || !c.discount || !isDate(c.verified))
+      throw new Error(`Product ${p.id}: coupon needs code, discount and a verified date (YYYY-MM-DD). Only list codes you have confirmed work.`);
+  }
+  if (p.priceDrop) {
+    const d = p.priceDrop;
+    if (!d.was || !d.now || !isDate(d.verified))
+      throw new Error(`Product ${p.id}: priceDrop needs was, now and a verified date/time.`);
+  }
 }
+
+// A coupon or price drop is only shown while it is fresh. Expired ones are dropped at build
+// time AND hidden in the browser by expiry.js, so a stale code disappears even without a redeploy.
+const expiresAt = (verified, maxDays) => Date.parse(verified) + maxDays * DAY;
+const fresh = (verified, maxDays) => expiresAt(verified, maxDays) > NOW;
+const liveCoupon = (p) => (p.coupon && fresh(p.coupon.verified, settings.couponMaxAgeDays) ? p.coupon : null);
+const liveDrop = (p) => (p.priceDrop && fresh(p.priceDrop.verified, settings.priceDropMaxAgeDays) ? p.priceDrop : null);
+const fmtDate = (s) =>
+  new Date(Date.parse(s)).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 
 const esc = (s) =>
   String(s).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+
+// "Get the weekly deals" signup. Renders the Kit embed from data/settings.json when present;
+// until then it shows an honest "opening soon" note (no fake form that silently drops emails).
+function signupBlock(where) {
+  const id = `signup-${where}`;
+  return `<section class="signup signup-${where}" aria-labelledby="${id}">
+  <h2 id="${id}">Get the weekly deals</h2>
+  <p>Verified price drops and working coupon codes, once a week. No spam.</p>
+  ${
+    settings.kitFormEmbed
+      ? `<div class="kit-embed">${settings.kitFormEmbed}</div>`
+      : `<!-- TODO-KIT: email signup embed slot. Paste the Kit form embed into kitFormEmbed in data/settings.json. -->
+  <p class="signup-soon" data-kit-slot="TODO-KIT">Signup opens soon.</p>`
+  }
+</section>`;
+}
+
+function couponHtml(p, c) {
+  return `<div class="coupon" data-expires="${new Date(expiresAt(c.verified, settings.couponMaxAgeDays)).toISOString()}">
+  <p class="coupon-discount">${esc(c.discount)}</p>
+  <p>Code: <code class="coupon-code">${esc(c.code)}</code></p>
+  <p class="coupon-meta">Verified working ${esc(fmtDate(c.verified))}${c.source ? ` · via ${esc(c.source)}` : ""}</p>
+</div>`;
+}
+
+function dropHtml(d) {
+  return `<div class="drop" data-expires="${new Date(expiresAt(d.verified, settings.priceDropMaxAgeDays)).toISOString()}">
+  <p><s>${esc(d.was)}</s> <strong>${esc(d.now)}</strong></p>
+  <p class="coupon-meta">Price checked ${esc(fmtDate(d.verified))}. Prices change; confirm at checkout.</p>
+</div>`;
+}
 
 function layout({ title, description, canonical, body }) {
   const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} — ${SITE.tagline}`;
@@ -44,9 +98,12 @@ function layout({ title, description, canonical, body }) {
 <meta property="og:type" content="website">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="/styles.css">
-<!-- ANALYTICS SLOT (TODO-UMAMI): Tj adds the Umami script + website ID here, e.g.
-<script defer src="https://cloud.umami.is/script.js" data-website-id="TODO-UMAMI-WEBSITE-ID"></script>
--->
+${
+    settings.umamiWebsiteId
+      ? `<script defer src="${esc(settings.umamiScriptUrl)}" data-website-id="${esc(settings.umamiWebsiteId)}"></script>`
+      : `<!-- ANALYTICS SLOT (TODO-UMAMI): set umamiWebsiteId in data/settings.json to turn on Umami. -->`
+  }
+<script defer src="/expiry.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -56,6 +113,7 @@ function layout({ title, description, canonical, body }) {
     <p class="header-tag">${SITE.tagline}</p>
   </div>
   <nav class="wrap cat-nav" aria-label="Categories">
+    <a class="nav-deals" href="/deals/">Deals</a>
     ${categories.map((c) => `<a href="/${c.slug}/">${esc(c.name)}</a>`).join("\n    ")}
   </nav>
 </header>
@@ -64,6 +122,7 @@ ${body}
 </main>
 <footer class="site-footer">
   <div class="wrap">
+    ${signupBlock("footer")}
     <p class="disclosure">${AMAZON_DISCLOSURE} Fashion picks use LTK affiliate links. <a href="/disclosure/">Read our full disclosure</a>.</p>
     <p class="fine">&copy; ${new Date().getFullYear()} ${SITE.name}. Prices and availability change often; check the retailer for current details.</p>
   </div>
@@ -166,6 +225,13 @@ for (const p of products) {
     <p class="disclosure-inline">${disclosure}</p>
     <!-- ${p.linkStatus}: buy link is a placeholder until the real ${retailer} link is approved. -->
     <a class="buy" href="${esc(p.buyUrl)}" data-link-status="${p.linkStatus}" rel="sponsored nofollow">Check price on ${retailer}</a>
+    <h2>Coupon code</h2>
+    <!-- Coupon slot: data field "coupon" in products.json. Only verified, working codes. Never invent one. -->
+    <div class="coupon-slot">
+      ${liveCoupon(p) ? couponHtml(p, liveCoupon(p)) : ""}
+      ${liveDrop(p) ? dropHtml(liveDrop(p)) : ""}
+      <p class="coupon-empty"${liveCoupon(p) || liveDrop(p) ? " hidden" : ""}>No verified coupon right now. We only list codes after confirming they work.</p>
+    </div>
     <h2>Facts &amp; specs</h2>
     <ul class="specs">
       ${p.specs.map((s) => `<li${s.startsWith("TODO") ? ' class="todo"' : ""}>${esc(s)}</li>`).join("\n      ")}
@@ -204,6 +270,43 @@ write(
   })
 );
 
+// ---- deals ----
+{
+  const sections = categories
+    .map((c) => {
+      const items = products
+        .filter((p) => p.category === c.slug && (liveCoupon(p) || liveDrop(p)))
+        .map(
+          (p) => `<li class="deal-item">
+  <h3><a href="/products/${p.id}/">${esc(p.name)}</a></h3>
+  ${liveDrop(p) ? dropHtml(liveDrop(p)) : ""}
+  ${liveCoupon(p) ? couponHtml(p, liveCoupon(p)) : ""}
+</li>`
+        );
+      return items.length
+        ? `<section class="deal-lane" aria-labelledby="deals-${c.slug}"><h2 id="deals-${c.slug}">${esc(c.name)}</h2><ul class="deal-list">${items.join("\n")}</ul></section>`
+        : "";
+    })
+    .join("\n");
+  write(
+    "deals/index.html",
+    layout({
+      title: "Today's deals",
+      description: "Verified price drops and working coupon codes on BuyersSelectUs picks across Kitchen, Automotive, Fashion and Luxury pre-loved.",
+      canonical: "/deals/",
+      body: `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Deals</span></nav>
+<h1>Today's deals</h1>
+<p class="lede">Price drops and coupon codes on our picks. Every code is tested before it goes up, shows the date we verified it, and comes down when it stops working.</p>
+<p class="disclosure-inline">${AMAZON_DISCLOSURE} Fashion deals use LTK affiliate links. <a href="/disclosure/">How our links work</a>.</p>
+<div class="deals">
+${sections}
+<p class="deals-empty"${sections.trim() ? " hidden" : ""}>No verified deals right now. We'd rather show nothing than a code that doesn't work. Check back soon, or get them by email below.</p>
+</div>
+${signupBlock("deals")}`,
+    })
+  );
+}
+
 // ---- 404 ----
 write(
   "404.html",
@@ -219,7 +322,7 @@ write(
 );
 
 // ---- robots + sitemap ----
-const urls = ["/", ...categories.map((c) => `/${c.slug}/`), ...products.map((p) => `/products/${p.id}/`), "/disclosure/"];
+const urls = ["/", ...categories.map((c) => `/${c.slug}/`), ...products.map((p) => `/products/${p.id}/`), "/deals/", "/disclosure/"];
 write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${SITE.url}/sitemap.xml\n`);
 write(
   "sitemap.xml",
