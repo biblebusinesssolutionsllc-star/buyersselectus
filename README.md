@@ -29,3 +29,8 @@ Push to `main` and Cloudflare Pages rebuilds automatically.
 ## Notes
 - `_internal` fields in products.json (ASIN, snapshot price) are research notes and are **not** rendered on the site. Prices are deliberately not shown: they change daily, and Amazon's rules restrict showing prices that aren't current.
 - Do not move buyersselectus.com nameservers until launch.
+
+## Images
+- Raw downloads go in `incoming-images/`, named with the target stem (e.g. `kitchen-01-stanley-quencher-ash.png`). Run `python3 tools/process_images.py` to make web-ready WebP files in `images/` (max 1200px, max 300 KB) and update `images/manifest.json`. Then delete `incoming-images/`.
+- Which image goes where is set in the data files: `image` per product, `banner` per category, `heroImage` in settings.json.
+- Any image whose file is missing shows the grey placeholder instead. Images are always self-hosted; never hotlink.

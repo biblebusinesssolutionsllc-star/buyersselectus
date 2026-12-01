@@ -54,6 +54,33 @@ const esc = (s) =>
 
 // "Get the weekly deals" signup. Renders the Kit embed from data/settings.json when present;
 // until then it shows an honest "opening soon" note (no fake form that silently drops emails).
+// ---- self-hosted images ----
+// images/manifest.json is written by tools/process_images.py (width/height per file).
+// If a file is missing, the grey placeholder is shown instead, so a failed download never breaks a page.
+const IMG_DIR = path.join(ROOT, "images");
+const manifestPath = path.join(IMG_DIR, "manifest.json");
+const manifest = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, "utf8")) : {};
+function img(image, { cls = "", eager = false, sizes = "100vw" } = {}) {
+  if (!image || !image.file) return "";
+  const m = manifest[image.file];
+  if (!m || !fs.existsSync(path.join(IMG_DIR, image.file))) return "";
+  return `<img class="${cls}" src="/images/${image.file}" alt="${esc(image.alt)}" width="${m.width}" height="${m.height}" sizes="${sizes}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+}
+const placeholder = (p, size) =>
+  `<div class="ph ph-${size}" role="img" aria-label="Image placeholder for ${esc(p.name)}"><span>${esc(p.name)}</span></div>`;
+function productImg(p, size, eager) {
+  const tag = img(p.image, { cls: `pimg pimg-${size}`, eager, sizes: size === "lg" ? "(min-width: 900px) 520px, 100vw" : "(min-width: 900px) 250px, 50vw" });
+  return tag ? `<div class="pimg-frame pimg-frame-${size}">${tag}</div>` : placeholder(p, size);
+}
+function banner(image, credit, eager) {
+  const tag = img(image, { cls: "banner-img", eager, sizes: "(min-width: 1080px) 1044px, 100vw" });
+  if (!tag) return "";
+  const cr = credit
+    ? `<figcaption class="credit">${credit.url ? `<a href="${esc(credit.url)}" rel="noopener">${esc(credit.text)}</a>` : esc(credit.text)}</figcaption>`
+    : "";
+  return `<figure class="banner">${tag}${cr}</figure>`;
+}
+
 function signupBlock(where) {
   const id = `signup-${where}`;
   return `<section class="signup signup-${where}" aria-labelledby="${id}">
@@ -140,7 +167,7 @@ function card(p) {
   const cat = catBySlug[p.category];
   return `<li class="card">
   <a href="/products/${p.id}/">
-    <div class="ph ph-sm" role="img" aria-label="Image placeholder for ${esc(p.name)}"><span>${esc(p.name)}</span></div>
+    ${productImg(p, "sm", false)}
     <span class="card-cat">${esc(cat.name)}</span>
     <h3>${esc(p.name)}</h3>
     <p>${esc(p.summary)}</p>
@@ -160,6 +187,8 @@ function write(rel, html) {
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 for (const f of fs.readdirSync(path.join(ROOT, "src"))) fs.copyFileSync(path.join(ROOT, "src", f), path.join(OUT, f));
+if (fs.existsSync(IMG_DIR))
+  fs.cpSync(IMG_DIR, path.join(OUT, "images"), { recursive: true, filter: (src) => !src.endsWith("manifest.json") });
 
 // ---- home ----
 write(
@@ -172,6 +201,7 @@ write(
   <h1>${SITE.name}</h1>
   <p class="hero-tag">${SITE.tagline}</p>
   <p class="hero-intro">${SITE.intro}</p>
+  ${banner(settings.heroImage, null, true)}
 </section>
 <section aria-labelledby="cats-h">
   <h2 id="cats-h">Shop by category</h2>
@@ -203,6 +233,7 @@ for (const c of categories) {
       body: `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>${esc(c.name)}</span></nav>
 <h1>${esc(c.name)}</h1>
 <p class="lede">${esc(c.description)}</p>
+${banner(c.banner, c.banner && c.banner.credit, true)}
 ${list.length ? grid(list) : `<p>Picks coming soon.</p>`}`,
     })
   );
@@ -222,7 +253,7 @@ for (const p of products) {
       canonical: `/products/${p.id}/`,
       body: `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/${c.slug}/">${esc(c.name)}</a> / <span>${esc(p.name)}</span></nav>
 <article class="product">
-  <div class="ph ph-lg" role="img" aria-label="Image placeholder for ${esc(p.name)}"><span>${esc(p.name)}</span></div>
+  ${productImg(p, "lg", true)}
   <div class="product-body">
     <h1>${esc(p.name)}</h1>
     <p class="lede">${esc(p.summary)}</p>

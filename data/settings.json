@@ -5,5 +5,9 @@
   "kitFormEmbed": "<script async data-uid=\"ace689678f\" src=\"https://buyersselectus.kit.com/ace689678f/index.js\"></script>",
   "_kitFormEmbed_help": "TODO-KIT: paste the full Kit (ConvertKit) inline form embed code here as one string, e.g. <script async data-uid=\"...\" src=\"https://....kit.com/.../index.js\"></script>. Until then the signup block shows 'opening soon'.",
   "couponMaxAgeDays": 14,
-  "priceDropMaxAgeDays": 1
+  "priceDropMaxAgeDays": 1,
+  "heroImage": {
+    "file": "banners/hero-flatlay.webp",
+    "alt": "Flat lay of everyday essentials: laptop, phone, watch, water bottle, sneakers and more on a white background"
+  }
 }

@@ -4,6 +4,10 @@
     "category": "kitchen",
     "name": "STANLEY Quencher H2.0 FlowState Tumbler, 40 oz, Ash",
     "summary": "The 40 oz insulated tumbler with a handle and straw lid.",
+    "image": {
+      "file": "products/kitchen-01-stanley-quencher-ash.webp",
+      "alt": "STANLEY Quencher H2.0 FlowState Tumbler, 40 oz, in Ash grey with handle and straw lid"
+    },
     "specs": [
       "Capacity: 40 oz",
       "Color: Ash",
@@ -26,6 +30,10 @@
     "category": "kitchen",
     "name": "Ninja Air Fryer Pro, 5 Qt, 4-in-1, Grey (AF141)",
     "summary": "A compact 4-in-1 air fryer from Ninja.",
+    "image": {
+      "file": "products/kitchen-02-ninja-air-fryer-pro-af141.webp",
+      "alt": "Ninja Air Fryer Pro, 5 quart, grey, front view with digital display"
+    },
     "specs": [
       "Model: AF141",
       "Capacity: 5 Qt",
@@ -49,6 +57,10 @@
     "category": "kitchen",
     "name": "KitchenAid Artisan 5-Qt Tilt-Head Stand Mixer (KSM150PS)",
     "summary": "The classic tilt-head stand mixer: a higher-ticket kitchen anchor.",
+    "image": {
+      "file": "products/kitchen-03-kitchenaid-artisan-ksm150ps.webp",
+      "alt": "KitchenAid Artisan Series 5-quart tilt-head stand mixer in Empire Red with stainless steel bowl"
+    },
     "specs": [
       "Model: KSM150PS",
       "Bowl: 5 Qt",
@@ -71,6 +83,10 @@
     "category": "automotive",
     "name": "Rain-X 810363 Repellency Water Repellent Wiper Blades, 22\" (2-pack)",
     "summary": "Wiper blades with a built-in water-repellent coating.",
+    "image": {
+      "file": "products/automotive-01-rainx-810363.webp",
+      "alt": "Rain-X Repellency water repellent wiper blade in retail packaging, 22 inch"
+    },
     "specs": [
       "Model: 810363",
       "Length: 22 in",
@@ -93,6 +109,10 @@
     "category": "automotive",
     "name": "NOCO Boost Plus GB40 Jump Starter, 1000A",
     "summary": "A portable lithium jump starter for the glovebox.",
+    "image": {
+      "file": "products/automotive-02-noco-boost-plus-gb40.webp",
+      "alt": "NOCO Boost Plus GB40 portable jump starter with red and black battery clamps"
+    },
     "specs": [
       "Model: GB40",
       "Peak current: 1000A",
@@ -114,6 +134,10 @@
     "category": "automotive",
     "name": "Garmin Dash Cam Mini 3, 1080p",
     "summary": "A small 1080p dash cam from Garmin.",
+    "image": {
+      "file": "products/automotive-03-garmin-dash-cam-mini-3.webp",
+      "alt": "Garmin Dash Cam Mini 3 with suction-cup mount, front view"
+    },
     "specs": [
       "Video: 1080p",
       "Form factor: Mini",
@@ -135,6 +159,10 @@
     "category": "fashion",
     "name": "Adidas Adicolor Classics Velour Tracksuit (Women's)",
     "summary": "The Adicolor velour tracksuit set.",
+    "image": {
+      "file": "products/fashion-01-adidas-velour-tracksuit.webp",
+      "alt": "Woman wearing the burnt-orange Adidas Adicolor Classics velour tracksuit"
+    },
     "specs": [
       "Brand: Adidas",
       "Line: Adicolor Classics",
@@ -157,6 +185,10 @@
     "category": "fashion",
     "name": "Adidas Samba OG Sneakers",
     "summary": "The Samba OG low-profile sneaker.",
+    "image": {
+      "file": "products/fashion-02-adidas-samba-og.webp",
+      "alt": "Adidas Samba OG sneakers in Cloud White and Core Black with gum sole"
+    },
     "specs": [
       "Brand: Adidas",
       "Model: Samba OG",
@@ -178,6 +210,10 @@
     "category": "luxury",
     "name": "Louis Vuitton Neverfull NM Tote MM (Pre-loved, via Rebag)",
     "summary": "A pre-loved Neverfull MM from an authenticated reseller.",
+    "image": {
+      "file": "products/luxury-01-lv-neverfull-mm.webp",
+      "alt": "Pre-loved Louis Vuitton Neverfull NM tote in Damier Ebene canvas, MM size"
+    },
     "specs": [
       "Brand: Louis Vuitton",
       "Model: Neverfull NM, size MM",
@@ -201,6 +237,10 @@
     "category": "luxury",
     "name": "Gucci Original GG Canvas Sukey Hobo, White (Pre-loved)",
     "summary": "A pre-loved Gucci Sukey hobo from Amazon Luxury Stores.",
+    "image": {
+      "file": "products/luxury-02-gucci-sukey-hobo.webp",
+      "alt": "Pre-loved white Gucci Sukey hobo bag in GG canvas"
+    },
     "specs": [
       "Brand: Gucci",
       "Model: Sukey Hobo",

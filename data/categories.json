@@ -3,24 +3,45 @@
     "slug": "kitchen",
     "name": "Kitchen",
     "description": "Proven kitchen and home picks, from everyday tumblers to the stand mixer worth the counter space.",
-    "affiliate": "amazon"
+    "affiliate": "amazon",
+    "banner": {
+      "file": "banners/kitchen-cooking.webp",
+      "alt": "Fresh vegetables stir-frying in a pan"
+    }
   },
   {
     "slug": "automotive",
     "name": "Automotive",
     "description": "Car gear that earns its spot in the trunk: wipers, jump starters and dash cams.",
-    "affiliate": "amazon"
+    "affiliate": "amazon",
+    "banner": {
+      "file": "banners/automotive-road-trip.webp",
+      "alt": "View from the driver's seat on an open highway toward mountains"
+    }
   },
   {
     "slug": "fashion",
     "name": "Fashion",
     "description": "Wearable fashion picks, linked through LTK.",
-    "affiliate": "ltk"
+    "affiliate": "ltk",
+    "banner": {
+      "file": "banners/fashion-sneaker-street.webp",
+      "alt": "A street lined with sneaker shops",
+      "credit": {
+        "text": "Photo: 'Take me to sneaker street' by emmamccleary, CC BY 2.0, via Flickr.",
+        "url": "https://www.flickr.com/photos/98603452@N00/12343026443",
+        "license": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    }
   },
   {
     "slug": "luxury",
     "name": "Luxury pre-loved",
     "description": "Authenticated pre-loved designer pieces from vetted resellers only.",
-    "affiliate": "amazon"
+    "affiliate": "amazon",
+    "banner": {
+      "file": "banners/luxury-handbag.webp",
+      "alt": "Beige leather handbag on a stone pedestal in soft light"
+    }
   }
 ]
