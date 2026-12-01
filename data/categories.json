@@ -23,7 +23,14 @@
     "slug": "fashion",
     "name": "Fashion",
     "description": "Wearable fashion picks, linked through LTK.",
-    "affiliate": "ltk"
+    "affiliate": "ltk",
+    "banner": {
+      "file": "banners/fashion-sneaker-street.webp",
+      "alt": "Dozens of sneakers in many colorways arranged in neat rows on a white pegboard wall",
+      "credit": {
+        "text": "Photo: Mick Haupt on Unsplash"
+      }
+    }
   },
   {
     "slug": "luxury",
