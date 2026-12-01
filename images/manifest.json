@@ -1,0 +1,58 @@
+{
+  "banners/automotive-road-trip.webp": {
+    "width": 1000,
+    "height": 667
+  },
+  "banners/hero-flatlay.webp": {
+    "width": 1200,
+    "height": 800
+  },
+  "banners/kitchen-cooking.webp": {
+    "width": 888,
+    "height": 592
+  },
+  "banners/luxury-handbag.webp": {
+    "width": 800,
+    "height": 533
+  },
+  "products/automotive-01-rainx-810363.webp": {
+    "width": 494,
+    "height": 968
+  },
+  "products/automotive-02-noco-boost-plus-gb40.webp": {
+    "width": 1200,
+    "height": 1200
+  },
+  "products/automotive-03-garmin-dash-cam-mini-3.webp": {
+    "width": 1200,
+    "height": 1200
+  },
+  "products/fashion-01-adidas-velour-tracksuit.webp": {
+    "width": 941,
+    "height": 1200
+  },
+  "products/fashion-02-adidas-samba-og.webp": {
+    "width": 1080,
+    "height": 1080
+  },
+  "products/kitchen-01-stanley-quencher-ash.webp": {
+    "width": 960,
+    "height": 960
+  },
+  "products/kitchen-02-ninja-air-fryer-pro-af141.webp": {
+    "width": 1200,
+    "height": 1200
+  },
+  "products/kitchen-03-kitchenaid-artisan-ksm150ps.webp": {
+    "width": 1200,
+    "height": 833
+  },
+  "products/luxury-01-lv-neverfull-mm.webp": {
+    "width": 1024,
+    "height": 1024
+  },
+  "products/luxury-02-gucci-sukey-hobo.webp": {
+    "width": 1200,
+    "height": 800
+  }
+}

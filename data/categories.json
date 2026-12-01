@@ -23,16 +23,7 @@
     "slug": "fashion",
     "name": "Fashion",
     "description": "Wearable fashion picks, linked through LTK.",
-    "affiliate": "ltk",
-    "banner": {
-      "file": "banners/fashion-sneaker-street.webp",
-      "alt": "A street lined with sneaker shops",
-      "credit": {
-        "text": "Photo: 'Take me to sneaker street' by emmamccleary, CC BY 2.0, via Flickr.",
-        "url": "https://www.flickr.com/photos/98603452@N00/12343026443",
-        "license": "https://creativecommons.org/licenses/by/2.0/"
-      }
-    }
+    "affiliate": "ltk"
   },
   {
     "slug": "luxury",
